@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELITE BOT | التجربة الملكية VIP</title>
+    <title>ELITE BOT | التجربة الأسطورية</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800;900&display=swap" rel="stylesheet">
     <style>
         * {
@@ -11,14 +11,16 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Tajawal', sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
             background-color: #050505;
-            /* خلفية سينمائية فخمة */
+            /* خلفية نارية وملكية متحركة */
             background-image: 
-                radial-gradient(circle at 50% -10%, rgba(212, 175, 55, 0.25) 0%, transparent 50%),
-                radial-gradient(circle at 50% 50%, #111111 0%, #000000 100%);
+                radial-gradient(circle at 50% 0%, rgba(255, 69, 0, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 50% 100%, rgba(255, 215, 0, 0.1) 0%, transparent 40%),
+                linear-gradient(180deg, #0a0a0a 0%, #000000 100%);
             color: #ffffff;
             min-height: 100vh;
             display: flex;
@@ -30,14 +32,15 @@
 
         .container {
             width: 100%;
-            max-width: 520px;
-            background: linear-gradient(180deg, rgba(20, 20, 20, 0.8) 0%, rgba(5, 5, 5, 0.95) 100%);
-            border-radius: 30px;
-            border: 2px solid rgba(212, 175, 55, 0.3);
+            max-width: 540px;
+            /* خلفية زجاجية داكنة مع إطار ذهبي مشع */
+            background: linear-gradient(180deg, rgba(20, 20, 20, 0.85) 0%, rgba(5, 5, 5, 0.95) 100%);
+            border-radius: 35px;
+            border: 2px solid rgba(255, 215, 0, 0.4);
             box-shadow: 
-                0 30px 60px rgba(0, 0, 0, 0.9), 
-                0 0 50px rgba(212, 175, 55, 0.1),
-                inset 0 0 20px rgba(212, 175, 55, 0.05);
+                0 30px 60px rgba(0, 0, 0, 1), 
+                0 0 50px rgba(255, 215, 0, 0.15),
+                inset 0 0 30px rgba(255, 69, 0, 0.05);
             backdrop-filter: blur(25px);
             -webkit-backdrop-filter: blur(25px);
             overflow: hidden;
@@ -45,41 +48,54 @@
             position: relative;
         }
 
-        /* قسم الصورة الملكي */
+        /* قسم الصورة المبهر */
         .image-section {
             width: 100%;
-            padding: 40px 20px 25px;
+            padding: 40px 15px 25px;
             display: flex;
             justify-content: center;
             align-items: center;
             position: relative;
         }
 
-        /* هالة الإضاءة الذهبية خلف الصورة */
+        /* الهالة الذهبية الضخمة خلف الصورة */
         .image-section::before {
             content: '';
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 250px;
-            height: 250px;
-            background: radial-gradient(circle, rgba(212, 175, 55, 0.3) 0%, transparent 70%);
-            filter: blur(30px);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.25) 0%, transparent 65%);
+            filter: blur(40px);
             border-radius: 50%;
             z-index: 0;
+            animation: pulse-glow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.7; }
+            100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
         }
 
         .bot-image {
             width: 100%;
-            max-width: 300px;
-            max-height: 300px;
+            max-width: 320px;
+            max-height: 320px;
             object-fit: contain; 
-            border-radius: 20px;
+            border-radius: 24px;
             position: relative;
             z-index: 1;
-            /* إطار وضل ذهبي للصورة */
-            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.8)) drop-shadow(0 0 15px rgba(212, 175, 55, 0.3));
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.9)) drop-shadow(0 0 20px rgba(255, 215, 0, 0.4));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* حركة طفو خفيفة للصورة */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
         }
 
         .content {
@@ -89,7 +105,7 @@
         }
 
         h1 {
-            font-size: 2.6em;
+            font-size: 2.8em;
             font-weight: 900;
             margin-bottom: 5px;
             background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
@@ -98,42 +114,41 @@
             background-size: 200% auto;
             animation: shine 3s linear infinite;
             letter-spacing: 1px;
-            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.9));
         }
 
         @keyframes shine {
             to { background-position: 200% center; }
         }
 
-        /* شارة VIP متصل الآن */
+        /* شارة متصل الآن */
         .status-badge {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(0, 255, 100, 0.05);
-            border: 1px solid rgba(0, 255, 100, 0.4);
+            background: rgba(0, 255, 100, 0.08);
+            border: 1px solid rgba(0, 255, 100, 0.5);
             color: #00ff64;
-            padding: 6px 18px;
+            padding: 8px 20px;
             border-radius: 20px;
             font-size: 0.9em;
-            font-weight: 800;
+            font-weight: 900;
             margin-bottom: 30px;
-            box-shadow: 0 0 15px rgba(0, 255, 100, 0.1);
-            letter-spacing: 0.5px;
+            box-shadow: 0 0 20px rgba(0, 255, 100, 0.15);
         }
 
         .status-dot {
-            width: 8px;
-            height: 8px;
+            width: 10px;
+            height: 10px;
             background: #00ff64;
             border-radius: 50%;
-            box-shadow: 0 0 10px #00ff64;
+            box-shadow: 0 0 12px #00ff64;
             animation: pulse 1.5s infinite;
         }
 
         @keyframes pulse {
             0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 100, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(0, 255, 100, 0); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0, 255, 100, 0); }
             100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 100, 0); }
         }
 
@@ -141,99 +156,151 @@
         .features {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 14px;
+            gap: 16px;
             margin-bottom: 35px;
         }
 
         .feature-item {
-            background: linear-gradient(145deg, rgba(30, 30, 30, 0.8), rgba(10, 10, 10, 0.9));
-            border: 1px solid rgba(212, 175, 55, 0.2);
-            padding: 18px 12px;
-            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(30, 30, 30, 0.9), rgba(10, 10, 10, 0.95));
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            padding: 20px 12px;
+            border-radius: 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            transition: all 0.4s ease;
-            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8);
+            gap: 12px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.9), 0 5px 15px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* لمعة داخل المربعات */
+        .feature-item::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(to bottom right, rgba(255,255,255,0) 0%, rgba(255,215,0,0.1) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+            opacity: 0;
+        }
+
+        .feature-item:hover::after {
+            opacity: 1;
+            top: 100%; left: 100%;
         }
 
         .feature-item:hover {
-            background: linear-gradient(145deg, rgba(40, 35, 20, 0.9), rgba(15, 15, 10, 0.9));
-            border-color: rgba(212, 175, 55, 0.6);
-            transform: translateY(-4px);
-            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.15), inset 0 0 15px rgba(0, 0, 0, 0.8);
+            background: linear-gradient(145deg, rgba(45, 35, 15, 0.95), rgba(15, 15, 10, 0.95));
+            border-color: rgba(255, 215, 0, 0.8);
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.2), inset 0 0 20px rgba(255, 215, 0, 0.1);
         }
 
         /* الميزة العريضة (سحب فائق السرعة) */
         .feature-item.full-width {
             grid-column: span 2;
             flex-direction: row;
-            padding: 18px;
-            background: linear-gradient(90deg, rgba(30, 30, 30, 0.8), rgba(212, 175, 55, 0.1), rgba(30, 30, 30, 0.8));
-            border: 1px solid rgba(212, 175, 55, 0.4);
+            padding: 22px;
+            background: linear-gradient(90deg, rgba(30, 30, 30, 0.9), rgba(212, 175, 55, 0.15), rgba(30, 30, 30, 0.9));
+            border: 1px solid rgba(255, 215, 0, 0.5);
         }
 
         .feature-item .icon {
-            font-size: 1.8em;
-            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+            font-size: 2em;
+            filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.6));
+            transition: transform 0.3s;
+        }
+
+        .feature-item:hover .icon {
+            transform: scale(1.2) rotate(10deg);
         }
 
         .feature-item .text {
-            font-size: 1em;
-            font-weight: 800;
-            color: #e8e8e8;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+            font-size: 1.05em;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.9);
         }
 
-        /* الزر الرئيسي الملكي */
+        /* الزر الرئيسي الملكي الأسطوري */
+        .btn-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        /* توهج خلف الزر */
+        .btn-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%; height: 100%;
+            background: rgba(255, 215, 0, 0.4);
+            filter: blur(25px);
+            border-radius: 50px;
+            z-index: 0;
+            animation: btn-glow 2s infinite alternate;
+        }
+
+        @keyframes btn-glow {
+            0% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.9); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
         .main-btn {
             display: block;
             width: 100%;
-            background: linear-gradient(90deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(90deg, #FFD700, #FF8C00, #FFD700);
             background-size: 200% auto;
             color: #000;
             text-decoration: none;
             font-weight: 900;
-            font-size: 1.3em;
-            padding: 20px;
+            font-size: 1.4em;
+            padding: 22px;
             border-radius: 50px;
             box-shadow: 
-                0 10px 30px rgba(191, 149, 63, 0.4),
-                0 0 20px rgba(212, 175, 55, 0.2);
+                0 10px 30px rgba(0, 0, 0, 0.8),
+                inset 0 -3px 0 rgba(0,0,0,0.2),
+                inset 0 3px 0 rgba(255,255,255,0.5);
             transition: all 0.3s ease;
-            animation: btn-shine 3s linear infinite;
-            text-shadow: 0 1px 2px rgba(255,255,255,0.4);
-            letter-spacing: 0.5px;
-            border: 2px solid rgba(255, 255, 255, 0.2);
+            animation: btn-shine 2.5s linear infinite;
+            letter-spacing: 1px;
         }
 
         @keyframes btn-shine {
             to { background-position: 200% center; }
         }
 
-        .main-btn:hover {
-            transform: scale(1.03);
+        .main-btn:hover, .main-btn:active {
+            transform: scale(1.05) translateY(-3px);
             box-shadow: 
-                0 15px 40px rgba(191, 149, 63, 0.7),
-                0 0 30px rgba(212, 175, 55, 0.5);
+                0 15px 40px rgba(255, 140, 0, 0.6),
+                inset 0 -3px 0 rgba(0,0,0,0.2),
+                inset 0 3px 0 rgba(255,255,255,0.5);
+            color: #111;
         }
 
         .footer {
-            margin-top: 30px;
+            margin-top: 35px;
             font-size: 0.85em;
-            color: #666;
+            color: #777;
             font-weight: bold;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <!-- قسم الصورة: حط رابط صورتك هنا -->
+        <!-- قسم الصورة: ضع رابط صورتك هنا -->
         <div class="image-section">
+            <!-- استبدل bot-image.png برابط صورتك -->
             <img src="bot-image.jpg" alt="ELITE Bot" class="bot-image">
         </div>
 
@@ -242,7 +309,7 @@
             
             <div class="status-badge">
                 <div class="status-dot"></div>
-                متصل الآن وجاهز
+                متصل الآن وجاهز للتحدي
             </div>
 
             <!-- الميزات (اثنين باثنين) -->
@@ -279,7 +346,9 @@
             </div>
 
             <!-- زر البوت: غير الرابط هنا -->
-            <a href="https://t.me/ELITE4WINBOT?start=8360395524" class="main-btn" target="_blank">اضغط هنا لفتح البوت</a>
+            <div class="btn-wrapper">
+                <a href="https://t.me/ELITE4WINBOT?start=8360395524" class="main-btn" target="_blank">اضغط هنا لفتح البوت</a>
+            </div>
 
             <div class="footer">
                 جميع الحقوق محفوظة &copy; ELITE Bot 2024
