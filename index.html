@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELITE Bot | تجربة VIP</title>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <title>ELITE Bot | التجربة الملكية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800;900&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -14,57 +14,90 @@
         }
 
         body {
-            background-color: #0a0a0a;
+            background-color: #050505;
+            background-image: 
+                radial-gradient(circle at 50% -20%, #2a1b0a 0%, #050505 60%),
+                radial-gradient(circle at 10% 110%, #1a1a2e 0%, #050505 50%);
             color: #ffffff;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            background-image: radial-gradient(circle at 50% 0%, #1a1a2e 0%, #0a0a0a 70%);
             padding: 20px 15px;
+            overflow-x: hidden;
         }
 
         .container {
             width: 100%;
-            max-width: 550px;
-            background: rgba(20, 20, 20, 0.6);
-            border-radius: 24px;
-            border: 1px solid rgba(255, 215, 0, 0.15);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.05);
+            max-width: 520px;
+            background: rgba(15, 15, 15, 0.7);
+            border-radius: 28px;
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             overflow: hidden;
             text-align: center;
             position: relative;
         }
 
-        /* الصورة العلوية */
-        .header-image {
+        /* قسم الصورة الفخم */
+        .image-section {
             width: 100%;
-            height: 220px;
-            background: #111;
+            padding: 30px 20px 20px;
+            background: linear-gradient(180deg, rgba(255, 215, 0, 0.05) 0%, transparent 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
             position: relative;
-            overflow: hidden;
-            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
         }
 
-        .header-image img {
+        /* هالة الإضاءة خلف الصورة */
+        .image-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 215, 0, 0.15);
+            filter: blur(50px);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .bot-image {
             width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0.8;
+            max-width: 280px;
+            max-height: 280px;
+            object-fit: contain; /* لضمان ظهور الصورة كاملة بدون قص */
+            border-radius: 20px;
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.6));
         }
 
         .content {
-            padding: 30px 25px;
+            padding: 0 25px 30px;
+            position: relative;
+            z-index: 1;
         }
 
         h1 {
-            font-size: 2.2em;
+            font-size: 2.4em;
             font-weight: 900;
-            margin-bottom: 10px;
-            background: linear-gradient(90deg, #FFD700, #FFA500);
+            margin-bottom: 5px;
+            background: linear-gradient(90deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+            background-size: 200% auto;
+            animation: shine 3s linear infinite;
+            letter-spacing: 1px;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
         }
 
         /* شارة متصل الآن */
@@ -72,12 +105,12 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(0, 255, 100, 0.1);
+            background: rgba(0, 255, 100, 0.08);
             border: 1px solid rgba(0, 255, 100, 0.3);
             color: #00ff64;
-            padding: 5px 15px;
+            padding: 6px 16px;
             border-radius: 20px;
-            font-size: 0.9em;
+            font-size: 0.85em;
             font-weight: bold;
             margin-bottom: 25px;
         }
@@ -93,11 +126,11 @@
 
         @keyframes pulse {
             0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 100, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0, 255, 100, 0); }
+            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(0, 255, 100, 0); }
             100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 100, 0); }
         }
 
-        /* الميزات */
+        /* شبكة الميزات (اثنين باثنين) */
         .features {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -106,95 +139,112 @@
         }
 
         .feature-item {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 15px 10px;
-            border-radius: 12px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.2));
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            padding: 16px 12px;
+            border-radius: 14px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
+            justify-content: center;
+            gap: 8px;
             transition: all 0.3s ease;
+            box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.02);
         }
 
         .feature-item:hover {
-            background: rgba(255, 215, 0, 0.05);
-            border-color: rgba(255, 215, 0, 0.3);
+            background: linear-gradient(145deg, rgba(255, 215, 0, 0.08), rgba(0, 0, 0, 0.3));
+            border-color: rgba(255, 215, 0, 0.4);
             transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.1);
         }
 
-        .feature-item span {
-            font-size: 1.5em;
+        /* الميزة اللي بتاخد العرض كامل (بالوسط) */
+        .feature-item.full-width {
+            grid-column: span 2;
+            flex-direction: row;
+            padding: 15px;
         }
 
-        .feature-text {
-            font-size: 0.9em;
-            font-weight: bold;
-            color: #ddd;
+        .feature-item .icon {
+            font-size: 1.6em;
+            filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.4));
+        }
+
+        .feature-item .text {
+            font-size: 0.95em;
+            font-weight: 700;
+            color: #e0e0e0;
         }
 
         /* خطوات الاستخدام */
         .steps-box {
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
             border-radius: 16px;
-            padding: 20px;
-            margin-bottom: 30px;
+            padding: 18px;
+            margin-bottom: 25px;
             text-align: right;
         }
 
         .step {
             display: flex;
             align-items: center;
-            gap: 15px;
-            margin-bottom: 15px;
-            font-size: 1em;
-            color: #ccc;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 0.95em;
+            color: #bbb;
+            font-weight: 500;
         }
 
-        .step:last-child {
-            margin-bottom: 0;
-        }
+        .step:last-child { margin-bottom: 0; }
 
         .step-num {
-            background: linear-gradient(135deg, #FFD700, #FF8C00);
+            background: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728);
             color: #000;
-            width: 28px;
-            height: 28px;
+            width: 26px;
+            height: 26px;
             display: flex;
             justify-content: center;
             align-items: center;
             border-radius: 50%;
             font-weight: 900;
-            font-size: 0.9em;
+            font-size: 0.85em;
             flex-shrink: 0;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
         }
 
-        /* زر الدخول */
+        /* الزر الرئيسي الفخم */
         .main-btn {
             display: block;
             width: 100%;
-            background: linear-gradient(90deg, #FFD700, #FFA500);
+            background: linear-gradient(90deg, #BF953F, #FCF6BA, #B38728);
+            background-size: 200% auto;
             color: #000;
             text-decoration: none;
             font-weight: 900;
             font-size: 1.2em;
             padding: 18px;
             border-radius: 50px;
-            box-shadow: 0 10px 30px rgba(255, 165, 0, 0.3);
+            box-shadow: 0 10px 30px rgba(191, 149, 63, 0.3);
             transition: all 0.3s ease;
             margin-bottom: 15px;
+            animation: btn-shine 3s linear infinite;
+        }
+
+        @keyframes btn-shine {
+            to { background-position: 200% center; }
         }
 
         .main-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 15px 40px rgba(255, 165, 0, 0.5);
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(191, 149, 63, 0.6);
         }
 
         /* زر النسخ */
         .copy-btn {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             color: #aaa;
             padding: 12px 25px;
             border-radius: 50px;
@@ -202,31 +252,33 @@
             font-size: 0.9em;
             font-weight: bold;
             transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 0 auto;
         }
 
         .copy-btn:hover {
             background: rgba(255, 255, 255, 0.1);
             color: #fff;
+            border-color: rgba(255, 215, 0, 0.4);
         }
 
         .footer {
             margin-top: 25px;
             font-size: 0.8em;
-            color: #666;
-        }
-
-        @media (max-width: 400px) {
-            .features { grid-template-columns: 1fr; }
+            color: #555;
+            font-weight: bold;
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <!-- هيدر الصورة: استبدل رابط الصورة برابط صورتك -->
-        <div class="header-image">
-            <!-- حط رابط صورتك هنا بدل الرابط اللي تحت -->
-            <img src="bot-image.jpg" alt="ELITE Bot Header">
+        <!-- قسم الصورة: حط رابط صورتك هنا -->
+        <div class="image-section">
+            <img src="bot-image.jpg" alt="ELITE Bot" class="bot-image">
         </div>
 
         <div class="content">
@@ -237,39 +289,40 @@
                 متصل الآن وجاهز
             </div>
 
-            <p style="color:#aaa; margin-bottom: 25px; line-height: 1.6;">
-                انضم إلينا لتكون من عائلة <strong style="color:#FFD700;">ELITE Bot</strong> واستمتع بميزات تليق بتجربة مميزة للجميع.
-            </p>
-
-            <!-- الميزات -->
+            <!-- الميزات (اثنين باثنين) بالترتيب اللي طلبته -->
             <div class="features">
                 <div class="feature-item">
-                    <span>🎰</span>
-                    <div class="feature-text">عجلة حظ</div>
+                    <span class="icon">🎰</span>
+                    <span class="text">عجلة حظ</span>
                 </div>
                 <div class="feature-item">
-                    <span>🎁</span>
-                    <div class="feature-text">بونص ترحيبي</div>
+                    <span class="icon">🎁</span>
+                    <span class="text">بونص ترحيبي</span>
                 </div>
                 <div class="feature-item">
-                    <span>💰</span>
-                    <div class="feature-text">استرداد أسبوعي</div>
+                    <span class="icon">🎉</span>
+                    <span class="text">بونصات وهدايا يومية</span>
                 </div>
                 <div class="feature-item">
-                    <span>⭐</span>
-                    <div class="feature-text">نقاط ولاء</div>
+                    <span class="icon">⭐</span>
+                    <span class="text">نقاط ولاء</span>
                 </div>
                 <div class="feature-item">
-                    <span>🎉</span>
-                    <div class="feature-text">هدايا يومية</div>
+                    <span class="icon">💰</span>
+                    <span class="text">استرداد اسبوعي</span>
                 </div>
                 <div class="feature-item">
-                    <span>⚡</span>
-                    <div class="feature-text">سرعة سحب فائقة</div>
+                    <span class="icon">🛡️</span>
+                    <span class="text">فريق دعم 24/7</span>
+                </div>
+                <!-- الميزة الأخيرة بالوسط -->
+                <div class="feature-item full-width">
+                    <span class="icon">⚡</span>
+                    <span class="text">سحب فائق السرعة</span>
                 </div>
             </div>
 
-            <!-- خطوات -->
+            <!-- خطوات الاستخدام -->
             <div class="steps-box">
                 <div class="step">
                     <div class="step-num">1</div>
@@ -281,7 +334,7 @@
                 </div>
                 <div class="step">
                     <div class="step-num">3</div>
-                    <div>تابع خطواتك مباشرة داخل البوت واستمتع</div>
+                    <div>تابع خطواتك مباشرة واستمتع بالميزات</div>
                 </div>
             </div>
 
@@ -289,7 +342,9 @@
             <a href="https://t.me/ELITE4WINBOT" class="main-btn" target="_blank">اضغط هنا لفتح البوت</a>
 
             <!-- زر النسخ -->
-            <button class="copy-btn" onclick="copyLink()">نسخ رابط البوت</button>
+            <button class="copy-btn" onclick="copyLink()">
+                <span>🔗</span> نسخ رابط البوت
+            </button>
 
             <div class="footer">
                 جميع الحقوق محفوظة &copy; ELITE Bot 2024
@@ -304,13 +359,13 @@
             const botLink = "https://t.me/ELITE4WINBOT";
             navigator.clipboard.writeText(botLink).then(() => {
                 const btn = document.querySelector('.copy-btn');
-                btn.innerText = "تم النسخ! ✅";
+                btn.innerHTML = "<span>✅</span> تم النسخ بنجاح!";
                 btn.style.color = "#00ff64";
                 btn.style.borderColor = "#00ff64";
                 setTimeout(() => {
-                    btn.innerText = "نسخ رابط البوت";
+                    btn.innerHTML = "<span>🔗</span> نسخ رابط البوت";
                     btn.style.color = "#aaa";
-                    btn.style.borderColor = "rgba(255, 255, 255, 0.3)";
+                    btn.style.borderColor = "rgba(255, 255, 255, 0.2)";
                 }, 2000);
             });
         }
