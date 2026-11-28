@@ -1,102 +1,319 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ELITE Bot | تجربة مميزة</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-    color: #fff;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-  }
-  .container {
-    background: rgba(255, 255, 255, 0.08);
-    padding: 40px 30px;
-    border-radius: 24px;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    max-width: 700px;
-    width: 100%;
-    text-align: center;
-  }
-  .bot-image {
-    width: 130px;
-    height: 130px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 4px solid #0088cc;
-    box-shadow: 0 0 25px rgba(0, 136, 204, 0.6);
-    margin-bottom: 20px;
-  }
-  h1 {
-    font-size: 2.2em;
-    margin-bottom: 8px;
-    background: linear-gradient(90deg, #00c6ff, #0072ff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .subtitle { color: #bbb; font-size: 1.1em; margin-bottom: 30px; }
-  .features {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 15px;
-    margin-bottom: 35px;
-    text-align: right;
-  }
-  .feature {
-    background: rgba(255, 255, 255, 0.06);
-    padding: 15px 18px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    transition: transform 0.2s, background 0.2s;
-  }
-  .feature:hover { transform: translateY(-3px); background: rgba(0, 136, 204, 0.15); }
-  .feature .icon { font-size: 1.5em; }
-  .feature span { font-size: 1em; color: #e0e0e0; }
-  .join-text { font-size: 1.2em; font-weight: bold; margin-bottom: 20px; color: #00c6ff; }
-  .btn {
-    display: inline-block;
-    background: linear-gradient(90deg, #0088cc, #00aaff);
-    color: #fff;
-    padding: 16px 50px;
-    font-size: 1.2em;
-    font-weight: bold;
-    text-decoration: none;
-    border-radius: 50px;
-    box-shadow: 0 6px 20px rgba(0, 136, 204, 0.5);
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .btn:hover { transform: scale(1.05); box-shadow: 0 8px 30px rgba(0, 170, 255, 0.8); }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELITE Bot | تجربة VIP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: radial-gradient(circle at 50% 0%, #1a1a2e 0%, #0a0a0a 70%);
+            padding: 20px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            background: rgba(20, 20, 20, 0.6);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.05);
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+        }
+
+        /* الصورة العلوية */
+        .header-image {
+            width: 100%;
+            height: 220px;
+            background: #111;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .header-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+        }
+
+        .content {
+            padding: 30px 25px;
+        }
+
+        h1 {
+            font-size: 2.2em;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
+        /* شارة متصل الآن */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 255, 100, 0.1);
+            border: 1px solid rgba(0, 255, 100, 0.3);
+            color: #00ff64;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #00ff64;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00ff64;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 100, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0, 255, 100, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 100, 0); }
+        }
+
+        /* الميزات */
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 15px 10px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            background: rgba(255, 215, 0, 0.05);
+            border-color: rgba(255, 215, 0, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .feature-item span {
+            font-size: 1.5em;
+        }
+
+        .feature-text {
+            font-size: 0.9em;
+            font-weight: bold;
+            color: #ddd;
+        }
+
+        /* خطوات الاستخدام */
+        .steps-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: right;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 1em;
+            color: #ccc;
+        }
+
+        .step:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-num {
+            background: linear-gradient(135deg, #FFD700, #FF8C00);
+            color: #000;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            font-weight: 900;
+            font-size: 0.9em;
+            flex-shrink: 0;
+        }
+
+        /* زر الدخول */
+        .main-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+            color: #000;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 1.2em;
+            padding: 18px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(255, 165, 0, 0.3);
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .main-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(255, 165, 0, 0.5);
+        }
+
+        /* زر النسخ */
+        .copy-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #aaa;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 0.8em;
+            color: #666;
+        }
+
+        @media (max-width: 400px) {
+            .features { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <img class="bot-image" src="bot-image.jpg" alt="ELITE Bot">
-    <h1>ELITE Bot</h1>
-    <p class="subtitle">تجربة مميزة تليق بك</p>
-    <div class="features">
-      <div class="feature"><span class="icon">🎰</span><span>عجلة حظ</span></div>
-      <div class="feature"><span class="icon">🎁</span><span>بونص ترحيبي للمستخدمين الجدد</span></div>
-      <div class="feature"><span class="icon">💰</span><span>استرداد أسبوعي</span></div>
-      <div class="feature"><span class="icon">⭐</span><span>نقاط ولاء</span></div>
-      <div class="feature"><span class="icon">🎉</span><span>بونصات وهدايا يومية</span></div>
-      <div class="feature"><span class="icon">⚡</span><span>سرعة سحب فائقة</span></div>
-      <div class="feature"><span class="icon">✨</span><span>ميزات تليق بتجربة مميزة للجميع</span></div>
+
+    <div class="container">
+        <!-- هيدر الصورة: استبدل رابط الصورة برابط صورتك -->
+        <div class="header-image">
+            <!-- حط رابط صورتك هنا بدل الرابط اللي تحت -->
+            <img src="https://images.unsplash.com/photo-1596838132731-3301c3fd4317?q=80&w=1000&auto=format&fit=crop" alt="ELITE Bot Header">
+        </div>
+
+        <div class="content">
+            <h1>ELITE BOT</h1>
+            
+            <div class="status-badge">
+                <div class="status-dot"></div>
+                متصل الآن وجاهز
+            </div>
+
+            <p style="color:#aaa; margin-bottom: 25px; line-height: 1.6;">
+                انضم إلينا لتكون من عائلة <strong style="color:#FFD700;">ELITE Bot</strong> واستمتع بميزات تليق بتجربة مميزة للجميع.
+            </p>
+
+            <!-- الميزات -->
+            <div class="features">
+                <div class="feature-item">
+                    <span>🎰</span>
+                    <div class="feature-text">عجلة حظ</div>
+                </div>
+                <div class="feature-item">
+                    <span>🎁</span>
+                    <div class="feature-text">بونص ترحيبي</div>
+                </div>
+                <div class="feature-item">
+                    <span>💰</span>
+                    <div class="feature-text">استرداد أسبوعي</div>
+                </div>
+                <div class="feature-item">
+                    <span>⭐</span>
+                    <div class="feature-text">نقاط ولاء</div>
+                </div>
+                <div class="feature-item">
+                    <span>🎉</span>
+                    <div class="feature-text">هدايا يومية</div>
+                </div>
+                <div class="feature-item">
+                    <span>⚡</span>
+                    <div class="feature-text">سرعة سحب فائقة</div>
+                </div>
+            </div>
+
+            <!-- خطوات -->
+            <div class="steps-box">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div>اضغط على زر فتح البوت بالأسفل</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div>اضغط «ابدأ / Start» داخل تليجرام</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div>تابع خطواتك مباشرة داخل البوت واستمتع</div>
+                </div>
+            </div>
+
+            <!-- زر البوت: غير الرابط هنا -->
+            <a href="https://t.me/ELITE4WINBOT" class="main-btn" target="_blank">اضغط هنا لفتح البوت</a>
+
+            <!-- زر النسخ -->
+            <button class="copy-btn" onclick="copyLink()">نسخ رابط البوت</button>
+
+            <div class="footer">
+                جميع الحقوق محفوظة &copy; ELITE Bot 2024
+            </div>
+        </div>
     </div>
-    <p class="join-text">انضم إلينا لتكون من عائلة ELITE Bot</p>
-    <a href="https://t.me/ELITE4WINBOT" class="btn" target="_blank">افتح البوت الآن</a>
-  </div>
+
+    <!-- سكريبت لنسخ الرابط -->
+    <script>
+        function copyLink() {
+            // غير الرابط هنا أيضاً
+            const botLink = "https://t.me/ELITE4WINBOT";
+            navigator.clipboard.writeText(botLink).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.innerText = "تم النسخ! ✅";
+                btn.style.color = "#00ff64";
+                btn.style.borderColor = "#00ff64";
+                setTimeout(() => {
+                    btn.innerText = "نسخ رابط البوت";
+                    btn.style.color = "#aaa";
+                    btn.style.borderColor = "rgba(255, 255, 255, 0.3)";
+                }, 2000);
+            });
+        }
+    </script>
 </body>
-  </html>
+</html>
